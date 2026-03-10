@@ -8,11 +8,32 @@
     <!-- Modern Font: Pretendard/Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <!-- AOS CSS for Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="cube-wrapper">
+                <div class="cube-folding">
+                    <span class="leaf1"></span>
+                    <span class="leaf2"></span>
+                    <span class="leaf3"></span>
+                    <span class="leaf4"></span>
+                </div>
+            </div>
+            <div class="loader-text">Loading<span class="dots">...</span></div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="container nav-container">
@@ -32,16 +53,15 @@
 
     <!-- Hero Section -->
     <section id="hero" class="hero">
-        <div class="hero-glow"></div> <!-- Central Glow -->
-        <div class="container hero-container">
-            <div class="hero-content fade-in">
-                <p class="subtitle">Hello! I Am</p>
-                <h1 class="title">Arya Rewatkar</h1>
-                <h2 class="role">Aspiring AI Engineer</h2>
-                <p class="description">
+        <div class="container hero-container" data-aos="zoom-in" data-aos-duration="1500">
+            <div class="hero-content">
+                <p class="subtitle" data-aos="fade-up" data-aos-delay="200">Hello! I Am</p>
+                <h1 class="title" data-aos="fade-up" data-aos-delay="400">Arya Rewatkar</h1>
+                <h2 class="role" data-aos="fade-up" data-aos-delay="600"><span class="typed-text"></span></h2>
+                <p class="description" data-aos="fade-up" data-aos-delay="800">
                     I am a passionate 2nd year B.Tech Artificial Intelligence & Machine Learning student at <span class="highlight">SB Jain Institute of Technology, Management and Research</span>. I enjoy building innovative tech solutions, exploring AI tools, and solving real-world problems through technology.
                 </p>
-                <div class="cta-buttons">
+                <div class="cta-buttons" data-aos="fade-up" data-aos-delay="1000">
                     <a href="#projects" class="btn btn-primary">View Projects</a>
                     <a href="#contact" class="btn btn-outline">Contact Me</a>
                 </div>
@@ -55,9 +75,9 @@
     <!-- About Section -->
     <section id="about" class="about section">
         <div class="container">
-            <h2 class="section-title fade-in">About Me</h2>
-            <div class="about-content fade-in">
-                <div class="about-text glass-container">
+            <h2 class="section-title" data-aos="fade-up">About Me</h2>
+            <div class="about-content">
+                <div class="about-text glass-container" data-aos="fade-up" data-aos-delay="200">
                     <p>
                         I am a driven 2nd-year Artificial Intelligence and Machine Learning student with a deep fascination for emerging technologies and automation. My journey in tech is fueled by a constant curiosity to learn and apply new skills to solve complex problems.
                     </p>
@@ -69,13 +89,37 @@
         </div>
     </section>
 
+    <!-- Stats Counter Section -->
+    <section class="stats-counter section">
+        <div class="container">
+            <div class="stats-grid glass-container" data-aos="fade-up">
+                <div class="stat-item">
+                    <h3 class="stat-number" data-target="10">0</h3>
+                    <p class="stat-text">Mini Projects</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number" data-target="300">0</h3>
+                    <p class="stat-text">DSA Problems</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number" data-target="3">0</h3>
+                    <p class="stat-text">Hackathons</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number" data-target="2">0</h3>
+                    <p class="stat-text">Years Coding</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Skills Section -->
     <section id="skills" class="skills section bg-alt">
         <div class="container">
-            <h2 class="section-title fade-in">My <span class="highlight">Skills</span></h2>
+            <h2 class="section-title" data-aos="fade-up">My <span class="highlight">Skills</span></h2>
             <div class="skills-grid">
                 <!-- Technical Skills -->
-                <div class="skills-category fade-in">
+                <div class="skills-category" data-aos="fade-right" data-aos-delay="200">
                     <h3><i class="fas fa-code"></i> Technical Skills</h3>
                     <div class="skill-list">
                         <div class="skill-item">
@@ -98,7 +142,7 @@
                 </div>
 
                 <!-- Soft Skills -->
-                <div class="skills-category fade-in">
+                <div class="skills-category" data-aos="fade-left" data-aos-delay="400">
                     <h3><i class="fas fa-users"></i> Soft Skills</h3>
                     <div class="skill-tags">
                         <span class="tag"><i class="fas fa-microphone"></i> Public Speaking</span>
@@ -114,10 +158,10 @@
     <!-- Projects Section -->
     <section id="projects" class="projects section">
         <div class="container">
-            <h2 class="section-title fade-in">Featured <span class="highlight">Projects</span></h2>
+            <h2 class="section-title" data-aos="fade-up">Featured <span class="highlight">Projects</span></h2>
             <div class="projects-grid">
                 <!-- Project 1 -->
-                <div class="project-card fade-in">
+                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
                     <div class="project-content">
                         <h3>Smart Document Management System</h3>
                         <p>An intelligent system using OCR and AI to extract, categorize, and manage documents efficiently.</p>
@@ -133,7 +177,7 @@
                 </div>
 
                 <!-- Project 2 -->
-                <div class="project-card fade-in">
+                <div class="project-card" data-aos="fade-up" data-aos-delay="400">
                     <div class="project-content">
                         <h3>Deadlock Detection Simulation</h3>
                         <p>A simulation of the Banker's Algorithm used in operating systems to detect and prevent process deadlocks.</p>
@@ -148,7 +192,7 @@
                 </div>
 
                 <!-- Project 3 -->
-                <div class="project-card fade-in">
+                <div class="project-card" data-aos="fade-up" data-aos-delay="600">
                     <div class="project-content">
                         <h3>AI-based Automation Tool</h3>
                         <p>A tool designed to automate repetitive digital tasks using machine learning models and intelligent scripting.</p>
@@ -168,9 +212,9 @@
     <!-- Education Section -->
     <section id="education" class="education section bg-alt">
         <div class="container">
-            <h2 class="section-title fade-in">Education & <span class="highlight">Timeline</span></h2>
-            <div class="timeline fade-in">
-                <div class="timeline-item">
+            <h2 class="section-title" data-aos="fade-up">Education & <span class="highlight">Timeline</span></h2>
+            <div class="timeline">
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
                         <h3>B.Tech in Artificial Intelligence & Machine Learning</h3>
@@ -186,20 +230,20 @@
     <!-- Contact Section -->
     <section id="contact" class="contact section">
         <div class="container">
-            <h2 class="section-title fade-in">Get In <span class="highlight">Touch</span></h2>
-            <p class="contact-subtitle fade-in">I'm currently open to new opportunities and collaborations. Feel free to reach out!</p>
-            <div class="contact-cards fade-in">
-                <a href="mailto:arya.rewatkar2405@gmail.com" class="contact-card">
+            <h2 class="section-title" data-aos="fade-up">Get In <span class="highlight">Touch</span></h2>
+            <p class="contact-subtitle" data-aos="fade-up" data-aos-delay="200">I'm currently open to new opportunities and collaborations. Feel free to reach out!</p>
+            <div class="contact-cards">
+                <a href="mailto:arya.rewatkar2405@gmail.com" class="contact-card" data-aos="zoom-in" data-aos-delay="300">
                     <i class="fas fa-envelope"></i>
                     <h3>Email</h3>
                     <p>arya.rewatkar2405@gmail.com</p>
                 </a>
-                <a href="https://www.linkedin.com/in/arya-rewatkar-89a505325" target="_blank" class="contact-card">
+                <a href="https://www.linkedin.com/in/arya-rewatkar-89a505325" target="_blank" class="contact-card" data-aos="zoom-in" data-aos-delay="500">
                     <i class="fab fa-linkedin"></i>
                     <h3>LinkedIn</h3>
                     <p>Connect Professionally</p>
                 </a>
-                <a href="https://github.com/aryarewatkar2405-crypto" target="_blank" class="contact-card">
+                <a href="https://github.com/aryarewatkar2405-crypto" target="_blank" class="contact-card" data-aos="zoom-in" data-aos-delay="700">
                     <i class="fab fa-github"></i>
                     <h3>GitHub</h3>
                     <p>View Repositories</p>
@@ -214,6 +258,21 @@
             <p>&copy; 2026 Arya Rewatkar. Built with passion & curiosity.</p>
         </div>
     </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Typed.js for typing animation -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    
+    <!-- Three.js and Vanta.js for 3D Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    
+    <!-- AOS JS for Scroll Animations -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
     <script src="script.js"></script>
 </body>
